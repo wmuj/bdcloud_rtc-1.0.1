@@ -1,0 +1,3 @@
+# 百度云音视频实时通信
+-keep class com.baidu.** { *; }
+-keepclassmembers enum * {*;}

@@ -1,0 +1,112 @@
+group 'com.baidu.cloud.bdcloud_rtc'
+version '1.0.0'
+
+// ----------------------------------------------------------------------------------
+// 1. buildscript 块: 用于配置构建工具（Gradle 插件）的依赖仓库
+// ----------------------------------------------------------------------------------
+buildscript {
+    repositories {
+        // ------------------ 阿里云仓库 (Aliyun Repos) ------------------
+        // 已有 https，保持不变
+        maven { url 'https://maven.aliyun.com/repository/public' }
+
+        // ❌ 原 HTTP 链接，已修复为 HTTPS
+        maven { url "https://maven.aliyun.com/nexus/content/groups/public/" }
+
+        // 已有 https，保持不变
+        maven { url 'https://maven.aliyun.com/repository/google' }
+
+        // ------------------ 百度内部仓库 (Baidu Int. Repos) ------------------
+        // ❌ 原 HTTP 链接，已修复为 HTTPS
+        maven { url 'https://maven.applib.baidu-int.com:8681/repository/applib-public/' }
+
+        // ❌ 原 HTTP 链接，已修复为 HTTPS
+        maven { url 'https://maven.scm.baidu.com:8081/nexus/content/repositories/central/' }
+
+        // ❌ 原 HTTP 链接，已修复为 HTTPS
+        maven { url 'https://maven.scm.baidu.com:8081/nexus/content/repositories/jcenter/' }
+
+        // ------------------ 其他仓库 (Other Repos) ------------------
+        // 保持 https:// 不变
+        maven { url 'https://maven.aliyun.com/repository/central' }
+        maven { url 'https://maven.aliyun.com/repository/public' }
+        maven { url "https://maven.aliyun.com/nexus/content/groups/public/" }
+        maven { url 'https://dl.google.com/dl/android/maven2/'}
+        maven { url "https://oss.sonatype.org/content/repositories/snapshots" }
+        google()
+    }
+
+    dependencies {
+        classpath 'com.android.tools.build:gradle:4.0.1'
+    }
+}
+
+// ----------------------------------------------------------------------------------
+// 2. rootProject.allprojects 块: 用于配置所有子项目（包括当前项目）的依赖仓库
+// ----------------------------------------------------------------------------------
+rootProject.allprojects {
+    repositories {
+        // ------------------ 阿里云仓库 (Aliyun Repos) ------------------
+        // 已有 https，保持不变
+        maven { url 'https://maven.aliyun.com/repository/public' }
+
+        // ❌ 原 HTTP 链接，已修复为 HTTPS
+        maven { url "https://maven.aliyun.com/nexus/content/groups/public/" }
+
+        // 已有 https，保持不变
+        maven { url 'https://maven.aliyun.com/repository/google' }
+
+        // ------------------ 百度内部仓库 (Baidu Int. Repos) ------------------
+        // ❌ 原 HTTP 链接，已修复为 HTTPS
+        maven { url 'https://maven.applib.baidu-int.com:8681/repository/applib-public/' }
+
+        // ❌ 原 HTTP 链接，已修复为 HTTPS
+        maven { url 'https://maven.scm.baidu.com:8081/nexus/content/repositories/central/' }
+
+        // ❌ 原 HTTP 链接，已修复为 HTTPS
+        maven { url 'https://maven.scm.baidu.com:8081/nexus/content/repositories/jcenter/' }
+
+        // ------------------ 其他仓库 (Other Repos) ------------------
+        // 保持 https:// 不变
+        maven { url 'https://maven.aliyun.com/repository/central' }
+        maven { url 'https://maven.aliyun.com/repository/public' }
+        maven { url "https://maven.aliyun.com/nexus/content/groups/public/" }
+        maven { url 'https://dl.google.com/dl/android/maven2/'}
+        maven { url "https://oss.sonatype.org/content/repositories/snapshots" }
+        google()
+    }
+}
+
+// ----------------------------------------------------------------------------------
+// 3. Android Library 配置
+// ----------------------------------------------------------------------------------
+apply plugin: 'com.android.library'
+
+android {
+    // 强制要求添加的命名空间 (Namespace)
+    namespace 'com.baidu.cloud.bdcloud_rtc'
+
+    // 建议使用最新的稳定版本，如 34
+    compileSdkVersion 31
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    sourceSets {
+        main.java.srcDirs += 'src/main/java'
+    }
+
+    defaultConfig {
+        minSdkVersion 19
+    }
+}
+
+// ----------------------------------------------------------------------------------
+// 4. 项目依赖项
+// ----------------------------------------------------------------------------------
+dependencies {
+    implementation 'com.baidubce.mediasdk:brtc:2.13.0.4'
+    implementation 'com.squareup.okhttp3:okhttp:3.5.0'
+}
